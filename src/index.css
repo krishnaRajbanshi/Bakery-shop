@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8f0;
+  --color-cream-dark: #f5ebe0;
+  --color-bakery-red: #c41e3a;
+  --color-bakery-red-dark: #9e1830;
+  --color-soft-brown: #8b6f47;
+  --color-soft-brown-light: #a67c52;
+  --font-display: "Playfair Display", serif;
+  --font-body: "Nunito", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-gray-800 font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-bakery-red to-soft-brown bg-clip-text text-transparent;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-bakery-red px-6 py-3 font-semibold text-white transition-all hover:bg-bakery-red-dark hover:shadow-lg active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-bakery-red px-6 py-3 font-semibold text-bakery-red transition-all hover:bg-bakery-red hover:text-white active:scale-95;
+  }
+}
